@@ -1,0 +1,15 @@
+# 模型调用与 HTTP 请求
+openai==3.37.0
+requests==2.34.2
+
+# Agent 工作流与结构化数据校验
+langgraph==1.2.22
+pydantic==2.14.1
+
+# 向量检索、中文分词与关键词检索
+chromadb==1.5.9
+jieba==0.42.1
+rank-bm25==0.2.2
+
+# PDF 文档解析
+pymupdf==2.2

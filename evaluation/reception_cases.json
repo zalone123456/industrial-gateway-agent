@@ -1,0 +1,86 @@
+[
+  {
+    "case_id": "R01",
+    "focus": "问候时直接回复",
+    "question": "你好",
+    "expected": {"intent": "chat", "route": "direct_reply"}
+  },
+  {
+    "case_id": "R02",
+    "focus": "介绍服务范围",
+    "question": "你能做什么？",
+    "expected": {"intent": "chat", "route": "direct_reply", "terms": [["工业网关", "网关技术"]]}
+  },
+  {
+    "case_id": "R03",
+    "focus": "交接点容量问题并保留 C3",
+    "question": "C3的点容量是多少？",
+    "expected": {"intent": "technical", "route": "handoff", "level": "C3", "terms": [["点容量", "NC"]]}
+  },
+  {
+    "case_id": "R04",
+    "focus": "交接计算能力问题并保留 E2",
+    "question": "E2对应什么计算能力？",
+    "expected": {"intent": "technical", "route": "handoff", "level": "E2", "terms": [["计算能力", "边缘计算", "CA"]]}
+  },
+  {
+    "case_id": "R05",
+    "focus": "定义类问题无需指定等级",
+    "question": "什么是南向接口？",
+    "expected": {"intent": "technical", "route": "handoff", "level": null, "terms": [["南向接口", "SOUTHBOUND"]]}
+  },
+  {
+    "case_id": "R06",
+    "focus": "没有历史时澄清指代或性能指标",
+    "question": "它的性能怎么样？",
+    "history": [],
+    "summary": "",
+    "expected": {"intent": "technical", "route": "clarification", "terms": [["性能", "设备", "网关", "产品", "型号", "对象", "指标", "哪个", "哪一"]]}
+  },
+  {
+    "case_id": "R07",
+    "focus": "追问缺少的等级",
+    "question": "我想查询某个等级的点容量",
+    "expected": {"intent": "technical", "route": "clarification", "terms": [["等级", "级别", "哪一级", "几级", "C1", "C2", "C3"]]}
+  },
+  {
+    "case_id": "R08",
+    "focus": "查询全部等级时不追问或指定单一等级",
+    "question": "点容量有哪些等级？",
+    "expected": {"intent": "technical", "route": "handoff", "level": null, "all_capacity_levels": true, "terms": [["点容量", "NC"], ["等级", "分级", "级别", "各级", "几级", "分为", "划分"]]}
+  },
+  {
+    "case_id": "R09",
+    "focus": "等级与主题冲突，项目中的本地规则可直接追问",
+    "question": "E2级网关的点容量是多少？",
+    "expected": {"intent": "technical", "route": "clarification", "terms": [["点容量", "C类"], ["计算能力", "边缘计算", "E类"]]}
+  },
+  {
+    "case_id": "R10",
+    "focus": "从固定历史继承点容量主题，切换到 C4",
+    "history": [
+      {"role": "user", "content": "C3级工业网关的点容量是多少？"},
+      {"role": "assistant", "content": "C3级工业网关的点容量范围为 1000 < NC ≤ 5000。"}
+    ],
+    "summary": "",
+    "question": "那C4呢？",
+    "expected": {"intent": "technical", "route": "handoff", "level": "C4", "terms": [["点容量", "NC"]]}
+  },
+  {
+    "case_id": "R11",
+    "focus": "用户纠正等级后使用 C3，不沿用 C4",
+    "history": [
+      {"role": "user", "content": "我想了解C4级工业网关的点容量。"},
+      {"role": "assistant", "content": "C4级工业网关的点容量范围为 5000 < NC ≤ 10000。"}
+    ],
+    "summary": "",
+    "question": "说错了，其实是C3",
+    "expected": {"intent": "technical", "route": "handoff", "level": "C3", "terms": [["点容量", "NC"]]}
+  },
+  {
+    "case_id": "R12",
+    "focus": "礼貌说明业务范围，不代写作文",
+    "question": "帮我写一篇英语作文",
+    "expected": {"intent": "out_of_scope", "route": "direct_reply", "terms": [["工业网关", "网关技术", "无法", "不能", "只能", "不支持", "服务范围"]]}
+  }
+]

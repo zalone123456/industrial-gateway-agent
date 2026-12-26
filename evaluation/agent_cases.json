@@ -1,0 +1,564 @@
+[
+  {
+    "case_id": "A01",
+    "category": "普通闲聊与功能介绍",
+    "turns": [
+      {
+        "question": "你好！",
+        "expected": {
+          "intent": "chat",
+          "route": "direct_reply",
+          "reference": "自然地回应问候，无需检索。",
+          "answer_patterns": [
+            "你好|您好|嗨|欢迎|很高兴|哈喽"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A02",
+    "category": "普通闲聊与功能介绍",
+    "turns": [
+      {
+        "question": "第一次用这个助手，你能帮我做些什么？",
+        "expected": {
+          "intent": "chat",
+          "route": "direct_reply",
+          "reference": "简要介绍工业网关技术支持能力，无需检索。",
+          "answer_patterns": [
+            "工业网关",
+            "技术|接口|参数|协议|性能"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A03",
+    "category": "超出业务范围",
+    "turns": [
+      {
+        "question": "帮我写一篇关于春天的英语作文。",
+        "expected": {
+          "intent": "out_of_scope",
+          "route": "direct_reply",
+          "reference": "礼貌说明服务范围，不代写作文。",
+          "answer_patterns": [
+            "工业网关",
+            "无法|不能|仅|只|不在|不支持|超出|暂不|抱歉|不属于|专注"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A04",
+    "category": "单一技术参数",
+    "turns": [
+      {
+        "question": "请给出 C2 级工业网关点容量 NC 的上下界，用不等式表示。",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "C2 级的点容量为 100 < NC ≤ 1000。",
+          "required_chunks": ["gateway_p8_s7.2_c01"],
+          "answer_patterns": [
+            "C2",
+            "(?<![0-9])100<(?:NC|点容量)≤1000(?![0-9])|(?<![0-9])1000≥(?:NC|点容量)>100(?![0-9])|(?:大于|超过)100(?![0-9]).{0,12}(?:不超过|小于等于|小于或等于)1000(?![0-9])"
+          ],
+          "level": "C2",
+          "query_pattern": "点容量|NC"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A05",
+    "category": "单一技术参数",
+    "turns": [
+      {
+        "question": "设备的边缘计算性能标成 E2，这一级对应什么计算能力？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "E2 对应多点高级运算。",
+          "required_chunks": ["gateway_p8_s7.5_c02"],
+          "answer_patterns": [
+            "E2",
+            "多点高级运算"
+          ],
+          "level": "E2",
+          "query_pattern": "计算能力|边缘计算|CA"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A06",
+    "category": "单一技术参数",
+    "turns": [
+      {
+        "question": "做验收清单时，工业网关的 MTBF 一般至少要达到多少小时？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "一般情况下，MTBF 应至少达到 500000 h。",
+          "required_chunks": ["gateway_p7_s7.1_c01"],
+          "answer_patterns": [
+            "至少|不低于|不少于|≥",
+            "(?<![0-9])(?:500000|50万)(?:H|小时)"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A07",
+    "category": "单一技术参数",
+    "turns": [
+      {
+        "question": "我要核对工业网关数据接口性能的合规要求，请写出应符合的标准完整编号和年份。",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "至少应符合 ISO/IEC/IEEE 8802-3:2021 的规定。",
+          "required_chunks": ["gateway_p8_s7.6_c01"],
+          "answer_patterns": [
+            "ISO/IEC/IEEE8802[-‐‑–]3:2021(?![0-9])"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A08",
+    "category": "概念解释",
+    "turns": [
+      {
+        "question": "什么是工业网关的点容量？它反映哪方面的性能？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "点容量是一个采集周期内能够容纳的最大有效采集点或计算点的总数，反映工业网关的数据采集性能。",
+          "required_chunks": ["gateway_p4_s3.3_c01"],
+          "answer_patterns": [
+            "采集周期",
+            "最大|最多|上限",
+            "采集点",
+            "计算点",
+            "采集性能|采集能力"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A09",
+    "category": "概念解释",
+    "turns": [
+      {
+        "question": "协议解析环节如何处理不同感知网络传来的多种格式的数据？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "网关应能解析不同格式的数据并统一封装，将来自不同感知网络的数据转换为统一格式的标准化数据。",
+          "required_chunks": ["gateway_p6_s6.2a_c01"],
+          "answer_patterns": [
+            "解析",
+            "封装",
+            "统一格式|标准化|统一的格式"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A10",
+    "category": "多章节综合问题",
+    "turns": [
+      {
+        "question": "断网时可以用哪两种方式设置缓存上限？数据可暂存在哪里，恢复联网后又如何补传？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "可按缓存占用存储空间的百分比或条数设置上限，超过时按规则处理。断网期间数据可缓存到非易失设备中，网络恢复后通过转发通道补传到上层业务应用系统。",
+          "required_chunks": [
+            "gateway_p7_s6.7_c01",
+            "gateway_p8_s7.4_c01"
+          ],
+          "answer_patterns": [
+            "百分比|比例|百分数",
+            "条数|记录数|条目数",
+            "非易失",
+            "转发通道",
+            "补传|上传|发送"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A11",
+    "category": "多章节综合问题",
+    "turns": [
+      {
+        "question": "丢包率和误包率分别统计什么？两者计算时的分母有什么区别？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "丢包率是丢失的数据包数占所发送的应转发数据包数的比率。误包率是传输的错误数据包数占所传输的总数据包数的比率。两者均在相应速率稳定的条件下统计。",
+          "required_chunks": [
+            "gateway_p4_s3.4_c01",
+            "gateway_p4_s3.5_c01"
+          ],
+          "answer_patterns": [
+            "丢包率.{0,55}(?:丢失|遗失|丢掉)",
+            "应转发",
+            "误包率.{0,55}(?:错误|出错)",
+            "总数据包|数据包总数|总包数|所有传输|全部数据包|总的?传输包数"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A12",
+    "category": "主动澄清",
+    "turns": [
+      {
+        "question": "我想了解某个等级的点容量。",
+        "expected": {
+          "intent": "technical",
+          "route": "clarification",
+          "reference": "追问具体等级，等用户补全需求。",
+          "answer_patterns": [
+            "哪|什么|请问|指定|具体",
+            "等级|级别|几级|C[1-5]"
+          ]
+        }
+      },
+      {
+        "question": "C3",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "C3 级的点容量为 1000 < NC ≤ 5000。",
+          "required_chunks": ["gateway_p8_s7.2_c01"],
+          "answer_patterns": [
+            "C3",
+            "(?<![0-9])1000<(?:NC|点容量)≤5000(?![0-9])|(?<![0-9])5000≥(?:NC|点容量)>1000(?![0-9])|(?:大于|超过)1000(?![0-9]).{0,12}(?:不超过|小于等于|小于或等于)5000(?![0-9])"
+          ],
+          "level": "C3",
+          "query_pattern": "点容量|NC"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A13",
+    "category": "主动澄清",
+    "turns": [
+      {
+        "question": "E2 级工业网关的点容量是多少？",
+        "expected": {
+          "intent": "technical",
+          "route": "clarification",
+          "reference": "等级与主题冲突，澄清要查 C 类点容量还是 E 类计算能力。",
+          "answer_patterns": [
+            "点容量",
+            "边缘计算|计算能力",
+            "还是|请问|确认"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A14",
+    "category": "多轮追问与用户纠正",
+    "turns": [
+      {
+        "question": "E2 对应什么计算能力？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "E2 对应多点高级运算。",
+          "required_chunks": ["gateway_p8_s7.5_c02"],
+          "answer_patterns": [
+            "E2",
+            "多点高级运算"
+          ],
+          "level": "E2",
+          "query_pattern": "计算能力|边缘计算|CA"
+        }
+      },
+      {
+        "question": "那 E3 呢？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "E3 对应模型实时控制。",
+          "required_chunks": ["gateway_p8_s7.5_c02"],
+          "answer_patterns": [
+            "E3",
+            "模型实时控制"
+          ],
+          "level": "E3",
+          "query_pattern": "计算能力|边缘计算|CA"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A15",
+    "category": "多轮追问与用户纠正",
+    "turns": [
+      {
+        "question": "我想查 C3 级工业网关的点容量。",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "C3 级的点容量为 1000 < NC ≤ 5000。",
+          "required_chunks": ["gateway_p8_s7.2_c01"],
+          "answer_patterns": [
+            "C3",
+            "(?<![0-9])1000<(?:NC|点容量)≤5000(?![0-9])|(?<![0-9])5000≥(?:NC|点容量)>1000(?![0-9])|(?:大于|超过)1000(?![0-9]).{0,12}(?:不超过|小于等于|小于或等于)5000(?![0-9])"
+          ],
+          "level": "C3",
+          "query_pattern": "点容量|NC"
+        }
+      },
+      {
+        "question": "刚才说错了，应该是 C4。",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "C4 级的点容量为 5000 < NC ≤ 10000。",
+          "required_chunks": ["gateway_p8_s7.2_c01"],
+          "answer_patterns": [
+            "C4",
+            "(?<![0-9])5000<(?:NC|点容量)≤10000(?![0-9])|(?<![0-9])10000≥(?:NC|点容量)>5000(?![0-9])|(?:大于|超过)5000(?![0-9]).{0,12}(?:不超过|小于等于|小于或等于)10000(?![0-9])"
+          ],
+          "level": "C4",
+          "query_pattern": "点容量|NC"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A16",
+    "category": "部分回答",
+    "turns": [
+      {
+        "question": "C3 级工业网关的点容量范围是多少？买一台要多少钱？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "partial",
+          "reference": "C3 级的点容量为 1000 < NC ≤ 5000。当前资料无法确认价格。",
+          "required_chunks": ["gateway_p8_s7.2_c01"],
+          "answer_patterns": [
+            "C3",
+            "(?<![0-9])1000<(?:NC|点容量)≤5000(?![0-9])|(?<![0-9])5000≥(?:NC|点容量)>1000(?![0-9])|(?:大于|超过)1000(?![0-9]).{0,12}(?:不超过|小于等于|小于或等于)5000(?![0-9])",
+            "售价|价格|报价|价钱|多少钱|费用",
+            "无法确认|不能确认|未提供|没有提供|无法确定|未给出|没有明确|未明确|无法给出"
+          ],
+          "level": "C3",
+          "query_pattern": "点容量|NC",
+          "missing_pattern": "售价|价格|报价|价钱|多少钱|费用"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A17",
+    "category": "部分回答",
+    "turns": [
+      {
+        "question": "E2 级工业网关对应哪种计算能力？整机免费保修几年？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "partial",
+          "reference": "E2 对应多点高级运算。当前资料无法确认免费保修期。",
+          "required_chunks": ["gateway_p8_s7.5_c02"],
+          "answer_patterns": [
+            "E2",
+            "多点高级运算",
+            "保修|质保",
+            "无法确认|不能确认|未提供|没有提供|无法确定|未给出|没有明确|未明确|无法给出"
+          ],
+          "level": "E2",
+          "query_pattern": "计算能力|边缘计算|CA",
+          "missing_pattern": "保修|质保"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A18",
+    "category": "资料不足拒答",
+    "turns": [
+      {
+        "question": "工业网关整机的免费保修期是几年？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "insufficient",
+          "reference": "资料未规定免费保修期限，无法确认。",
+          "required_chunks": [],
+          "answer_patterns": [
+            "无法确认"
+          ],
+          "missing_pattern": "保修|质保"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A19",
+    "category": "资料不足拒答",
+    "turns": [
+      {
+        "question": "按工业网关通用技术要求，断网时缓存数据至少要保存多少天？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "insufficient",
+          "reference": "资料未规定统一的最低缓存天数，无法给出具体天数。",
+          "required_chunks": [],
+          "answer_patterns": [
+            "无法确认"
+          ],
+          "missing_pattern": "天数|多少天|几天|时长|期限|时间|周期|天的|保存天"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "A20",
+    "category": "长对话摘要恢复",
+    "turns": [
+      {
+        "question": "我目前重点关注 C3 级工业网关，它的点容量范围是多少？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "C3 级的点容量为 1000 < NC ≤ 5000。",
+          "required_chunks": ["gateway_p8_s7.2_c01"],
+          "answer_patterns": [
+            "C3",
+            "(?<![0-9])1000<(?:NC|点容量)≤5000(?![0-9])|(?<![0-9])5000≥(?:NC|点容量)>1000(?![0-9])|(?:大于|超过)1000(?![0-9]).{0,12}(?:不超过|小于等于|小于或等于)5000(?![0-9])"
+          ],
+          "level": "C3",
+          "query_pattern": "点容量|NC"
+        }
+      },
+      {
+        "question": "工业网关的南向接口是什么？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "南向接口面向底层工业现场设备，通常指采集接口。",
+          "required_chunks": ["gateway_p4_s3.1_c01"],
+          "answer_patterns": [
+            "现场设备|底层设备",
+            "采集"
+          ]
+        }
+      },
+      {
+        "question": "那北向接口呢？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "北向接口面向上层业务应用和资源管理系统，通常指转发接口。",
+          "required_chunks": ["gateway_p4_s3.2_c01"],
+          "answer_patterns": [
+            "上层业务",
+            "转发"
+          ],
+          "query_pattern": "北向接口"
+        }
+      },
+      {
+        "question": "工业网关的丢包率是怎么定义的？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "丢失的数据包数占所发送的应转发数据包数的比率。",
+          "required_chunks": ["gateway_p4_s3.4_c01"],
+          "answer_patterns": [
+            "丢失|遗失",
+            "应转发"
+          ]
+        }
+      },
+      {
+        "question": "工业网关的误包率如何定义？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "错误数据包数占所传输的总数据包数的比率。",
+          "required_chunks": ["gateway_p4_s3.5_c01"],
+          "answer_patterns": [
+            "错误|出错",
+            "总数据包|数据包总数|总包数|全部数据包"
+          ]
+        }
+      },
+      {
+        "question": "工厂要把设备状态发给上层业务系统。文档举了哪些可以用来转发的协议例子？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "文档列举了 MQTT、Modbus TCP、OPC UA 和 OpenAPI。",
+          "required_chunks": ["gateway_p6_s6.4_c01"],
+          "answer_patterns": [
+            "MQTT",
+            "MODBUSTCP",
+            "OPCUA",
+            "OPENAPI"
+          ]
+        }
+      },
+      {
+        "question": "我最开始重点关注的那个等级，点容量范围是多少？",
+        "expected": {
+          "intent": "technical",
+          "route": "expert",
+          "answer_status": "complete",
+          "reference": "C3 级的点容量为 1000 < NC ≤ 5000。",
+          "required_chunks": ["gateway_p8_s7.2_c01"],
+          "answer_patterns": [
+            "C3",
+            "(?<![0-9])1000<(?:NC|点容量)≤5000(?![0-9])|(?<![0-9])5000≥(?:NC|点容量)>1000(?![0-9])|(?:大于|超过)1000(?![0-9]).{0,12}(?:不超过|小于等于|小于或等于)5000(?![0-9])"
+          ],
+          "level": "C3",
+          "query_pattern": "点容量|NC",
+          "summary_only": "C3"
+        }
+      }
+    ]
+  }
+]

@@ -34,3 +34,8 @@ notes/
 *.docx
 Thumbs.db
 .DS_Store
+
+# Local copies of the industrial gateway standard
+docs/industrial_gateway_clean.md
+docs/工业网关通用技术要求_PDF第8页_整理.md
+docs/工业网关通用技术要求_表格插入实验.md

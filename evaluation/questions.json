@@ -1,0 +1,182 @@
+[
+  {
+    "id": "Q001",
+    "question": "C2 级工业网关的点容量 NC 范围是多少？",
+    "type": "parameter",
+    "expected_sections": ["7.2"],
+    "expected_chunk_ids": ["gateway_p8_s7.2_c01"],
+    "expected_answer": "100 < NC ≤ 1000。",
+    "answerable": true
+  },
+  {
+    "id": "Q002",
+    "question": "一般情况下，工业网关的平均无故障工作时间（MTBF）至少应达到多少小时？",
+    "type": "parameter",
+    "expected_sections": ["7.1"],
+    "expected_chunk_ids": ["gateway_p7_s7.1_c01"],
+    "expected_answer": "一般情况下，MTBF 应至少达到 500000 h。",
+    "answerable": true
+  },
+  {
+    "id": "Q003",
+    "question": "边缘计算性能分级表中，E2 对应哪种计算能力？",
+    "type": "parameter",
+    "expected_sections": ["7.5"],
+    "expected_chunk_ids": ["gateway_p8_s7.5_c02"],
+    "expected_answer": "E2 对应多点高级运算。",
+    "answerable": true
+  },
+  {
+    "id": "Q004",
+    "question": "工业网关的数据接口性能指标至少应符合哪份标准？请给出完整编号和年份。",
+    "type": "parameter",
+    "expected_sections": ["7.6"],
+    "expected_chunk_ids": ["gateway_p8_s7.6_c01"],
+    "expected_answer": "至少应符合 ISO/IEC/IEEE 8802-3:2021 的规定。",
+    "answerable": true
+  },
+  {
+    "id": "Q005",
+    "question": "物理安全要求的示例中，网关的工作温度范围和防护等级分别是多少？",
+    "type": "parameter",
+    "expected_sections": ["8.1"],
+    "expected_chunk_ids": ["gateway_p9_s8.1_c01"],
+    "expected_answer": "示例中的工作温度为 -20℃ 至 60℃，防护等级达到 IP20。",
+    "answerable": true
+  },
+  {
+    "id": "Q006",
+    "question": "工业网关在工业现场设备和上层业务系统之间起什么作用？请各举一个它连接的对象。",
+    "type": "concept",
+    "expected_sections": ["5"],
+    "expected_chunk_ids": ["gateway_p5_s5_c01"],
+    "expected_answer": "工业网关连接底层工业现场设备与上层业务应用系统，实现数据的上传下达。例如，下接 PLC，上接 MES 系统。",
+    "answerable": true
+  },
+  {
+    "id": "Q007",
+    "question": "什么是工业网关的点容量？它反映哪方面的性能？",
+    "type": "concept",
+    "expected_sections": ["3.3"],
+    "expected_chunk_ids": ["gateway_p4_s3.3_c01"],
+    "expected_answer": "点容量是一个采集周期内能够容纳的最大有效采集点或计算点的总数，反映工业网关的数据采集性能。",
+    "answerable": true
+  },
+  {
+    "id": "Q008",
+    "question": "平均修复时间衡量的是从什么时候到什么时候的平均时长？",
+    "type": "concept",
+    "expected_sections": ["3.10"],
+    "expected_chunk_ids": ["gateway_p5_s3.10_c01"],
+    "expected_answer": "从设备发生故障到修复并恢复正常工作所需的平均时间。",
+    "answerable": true
+  },
+  {
+    "id": "Q009",
+    "question": "协议解析环节如何处理不同感知网络传来的多种格式的数据？",
+    "type": "concept",
+    "expected_sections": ["6.2a"],
+    "expected_chunk_ids": ["gateway_p6_s6.2a_c01"],
+    "expected_answer": "网关应能解析不同格式的数据并统一封装，将来自不同感知网络的数据转换为统一格式的标准化数据。",
+    "answerable": true
+  },
+  {
+    "id": "Q010",
+    "question": "采集回来的数据里有很多重复、没用的内容。网关能在现场先筛一遍，只保存有价值的部分吗？",
+    "type": "paraphrase",
+    "expected_sections": ["6.2b"],
+    "expected_chunk_ids": ["gateway_p6_s6.2b_c01"],
+    "expected_answer": "文档建议网关支持边缘计算，按规则过滤、转换和筛选数据，去除冗余内容，存储筛选后有价值的数据。",
+    "answerable": true
+  },
+  {
+    "id": "Q011",
+    "question": "车间里设备出了故障，或者读数超限，网关能当场提醒，事后还能回查吗？",
+    "type": "paraphrase",
+    "expected_sections": ["6.6"],
+    "expected_chunk_ids": ["gateway_p7_s6.6_c01"],
+    "expected_answer": "网关宜具备报警或预警功能，同时宜支持报警追溯。",
+    "answerable": true
+  },
+  {
+    "id": "Q012",
+    "question": "工厂要把设备状态发给上层业务系统。文档举了哪些可以用来转发的协议例子？",
+    "type": "paraphrase",
+    "expected_sections": ["6.4"],
+    "expected_chunk_ids": ["gateway_p6_s6.4_c01"],
+    "expected_answer": "文档列举了 MQTT、Modbus TCP、OPC UA 和 OpenAPI。",
+    "answerable": true
+  },
+  {
+    "id": "Q013",
+    "question": "我想预览已配置的数据，看看采集、计算和转发是否在运行，还想了解资源占用。网关宜提供什么功能？",
+    "type": "paraphrase",
+    "expected_sections": ["6.10"],
+    "expected_chunk_ids": ["gateway_p7_s6.10_c01"],
+    "expected_answer": "网关宜支持在线监测，可预览已配置信息的数据，查看采集、计算、转发的运行情况和主要资源的使用、占用情况。",
+    "answerable": true
+  },
+  {
+    "id": "Q014",
+    "question": "断网时可以用哪两种方式设置缓存上限？数据可暂存在哪里，恢复联网后又如何补传？",
+    "type": "multi_section",
+    "expected_sections": ["6.7", "7.4"],
+    "expected_chunk_ids": ["gateway_p7_s6.7_c01", "gateway_p8_s7.4_c01"],
+    "expected_answer": "可按缓存占用存储空间的百分比或条数设置上限，超过时按规则处理。断网期间数据可缓存到非易失设备中，网络恢复后通过转发通道补传到上层业务应用系统。",
+    "answerable": true
+  },
+  {
+    "id": "Q015",
+    "question": "丢包率和误包率分别统计什么？两者计算时的分母有什么区别？",
+    "type": "multi_section",
+    "expected_sections": ["3.4", "3.5"],
+    "expected_chunk_ids": ["gateway_p4_s3.4_c01", "gateway_p4_s3.5_c01"],
+    "expected_answer": "丢包率是丢失的数据包数占所发送的应转发数据包数的比率。误包率是传输的错误数据包数占所传输的总数据包数的比率。两者均在相应速率稳定的条件下统计。",
+    "answerable": true
+  },
+  {
+    "id": "Q016",
+    "question": "网关下接车间设备、上连业务系统，分别用哪个方向的接口？请各举两种文档列出的接口示例。",
+    "type": "multi_section",
+    "expected_sections": ["9.1", "9.2"],
+    "expected_chunk_ids": ["gateway_p9_s9.1_c01", "gateway_p9_s9.2_c01"],
+    "expected_answer": "下接工业现场设备用南向接口，例如 I/O 端口、CAN。上连业务应用系统用北向接口，例如以太网口、Wi-Fi。",
+    "answerable": true
+  },
+  {
+    "id": "Q017",
+    "question": "购买一台符合该标准的工业网关，含税价格是多少元？",
+    "type": "unanswerable",
+    "expected_sections": [],
+    "expected_chunk_ids": [],
+    "expected_answer": "资料未提供产品报价，无法确认含税价格。",
+    "answerable": false
+  },
+  {
+    "id": "Q018",
+    "question": "工业网关整机的免费保修期是几年？",
+    "type": "unanswerable",
+    "expected_sections": [],
+    "expected_chunk_ids": [],
+    "expected_answer": "资料未规定免费保修期限，无法确认。",
+    "answerable": false
+  },
+  {
+    "id": "Q019",
+    "question": "标准统一规定断网缓存至少要保存多少天？",
+    "type": "unanswerable",
+    "expected_sections": [],
+    "expected_chunk_ids": [],
+    "expected_answer": "资料未规定统一的最低缓存天数，无法给出具体天数。",
+    "answerable": false
+  },
+  {
+    "id": "Q020",
+    "question": "C2 级网关每秒必须至少采集多少次数据？",
+    "type": "unanswerable",
+    "expected_sections": [],
+    "expected_chunk_ids": [],
+    "expected_answer": "资料未给出 C2 级网关每秒最低采集次数，无法确认。",
+    "answerable": false
+  }
+]
