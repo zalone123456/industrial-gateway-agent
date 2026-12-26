@@ -1,0 +1,36 @@
+# Local secrets, credentials and machine configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+
+# Environments and Python tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+# Local indexes, test runs and usage logs
+chroma_db/
+*.sqlite*
+*.log
+*.jsonl
+evaluation/*_results/
+chat_history.json
+learning_records.json
+
+# Personal notes and original manuals
+notes/
+*.pdf
+*.docx
+Thumbs.db
+.DS_Store
